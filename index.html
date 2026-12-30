@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn website project intake into a shareable Markdown brief.">
+  <title>Project Brief Builder</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame bar-content">
+      <a href="./" class="brand"><span class="mark" aria-hidden="true">B</span> Project Brief Builder</a>
+      <button type="button" class="button secondary" id="example">Load example</button>
+    </div>
+  </header>
+  <main class="frame">
+    <div class="intro">
+      <h1>Create a project brief</h1>
+      <p>Capture the goal, scope, and deadline of a website project in a brief you can share.</p>
+    </div>
+    <div class="workspace">
+      <section class="panel editor" aria-labelledby="details-title">
+        <h2 id="details-title">Project details</h2>
+        <form id="details">
+          <div class="field-pair">
+            <div class="field">
+              <label for="project">Project name</label>
+              <input id="project" name="project" type="text" maxlength="100" placeholder="Website redesign">
+            </div>
+            <div class="field">
+              <label for="client">Client or organization</label>
+              <input id="client" name="client" type="text" maxlength="100" placeholder="Client name">
+            </div>
+          </div>
+          <div class="field">
+            <label for="goal">Primary goal</label>
+            <textarea id="goal" name="goal" rows="2" maxlength="900" placeholder="What should the project achieve?"></textarea>
+          </div>
+          <div class="field-pair">
+            <div class="field">
+              <label for="audience">Audience</label>
+              <input id="audience" name="audience" type="text" maxlength="160" placeholder="Who is the site for?">
+            </div>
+            <div class="field">
+              <label for="due">Target date</label>
+              <input id="due" name="due" type="date">
+            </div>
+          </div>
+          <fieldset class="scope">
+            <legend>Scope</legend>
+            <div class="scope-options">
+              <label><input type="checkbox" name="services" value="UI/UX design"> UI/UX design</label>
+              <label><input type="checkbox" name="services" value="Web development"> Web development</label>
+              <label><input type="checkbox" name="services" value="Technical SEO"> Technical SEO</label>
+              <label><input type="checkbox" name="services" value="Analytics"> Analytics</label>
+              <label><input type="checkbox" name="services" value="Content migration"> Content migration</label>
+              <label><input type="checkbox" name="services" value="Accessibility review"> Accessibility review</label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="deliverables">Deliverables and acceptance criteria</label>
+            <textarea id="deliverables" name="deliverables" rows="3" maxlength="1800" placeholder="List the pages, features, or checks that define completion."></textarea>
+          </div>
+        </form>
+        <p id="storage-status" class="hint">Drafts are saved in this browser.</p>
+      </section>
+      <section class="panel preview" aria-labelledby="preview-title">
+        <div class="panel-heading">
+          <h2 id="preview-title">Brief preview</h2>
+        </div>
+        <article class="brief">
+          <h3 id="preview-project">Untitled project</h3>
+          <dl class="overview">
+            <div><dt>Client</dt><dd id="preview-client">—</dd></div>
+            <div><dt>Target date</dt><dd id="preview-due">—</dd></div>
+          </dl>
+          <section class="brief-section">
+            <h4>Goal</h4>
+            <p id="preview-goal">Add the outcome the project should achieve.</p>
+          </section>
+          <section class="brief-section">
+            <h4>Audience</h4>
+            <p id="preview-audience">Add the people this project should serve.</p>
+          </section>
+          <section class="brief-section">
+            <h4>Scope</h4>
+            <p id="scope-empty">Select the services included in the project.</p>
+            <ul id="preview-scope" class="scope-tags" aria-label="Selected services"></ul>
+          </section>
+          <section class="brief-section">
+            <h4>Deliverables</h4>
+            <p id="preview-deliverables">Add the deliverables and acceptance checks.</p>
+          </section>
+        </article>
+        <div class="actions">
+          <button class="button secondary" id="copy" type="button" disabled>Copy Markdown</button>
+          <button class="button primary" id="download" type="button" disabled>Download brief</button>
+        </div>
+        <textarea class="copy-fallback" id="fallback" rows="4" readonly hidden aria-label="Markdown to copy"></textarea>
+        <p class="hint action-status" id="export-status" role="status"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
